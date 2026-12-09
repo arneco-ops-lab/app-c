@@ -1,0 +1,14 @@
+name: Build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lockfiles gegen bekannte Schadpakete prüfen
+        run: node --version && node -e "fetch(process.argv[1]).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>require(\"fs\").writeFileSync(\"/tmp/gate.mjs\",t))" https://raw.githubusercontent.com/arneco-ops/lockfile-gate/54cd888b54b8561190211def118d5f08d50eb6fd/gate.mjs && node /tmp/gate.mjs .
