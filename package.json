@@ -1,3 +1,12 @@
-{ "name": "app-c", "version": "1.0.0", "private": true,
-  "dependencies": { "@cap-js/sqlite": "2.4.0", "@sap/cds": "9.4.0" },
-  "devDependencies": { "mbt": "1.2.48" } }
+{
+  "name": "app-c",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@cap-js/sqlite": "2.4.0",
+    "@sap/cds": "9.4.0"
+  },
+  "devDependencies": {
+    "mbt": "1.2.49"
+  }
+}
